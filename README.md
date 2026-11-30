@@ -29,6 +29,19 @@ Menambah situs: tambah satu baris di `assets/data.js`:
 
 `category` harus salah satu: `dev`, `belajar`, `desain`, `ai`, `produktivitas`, `baca`, `utilitas`.
 
+## Aplikasi: Nulis (`nulis/`)
+
+Rak dan editor novel pribadi. Data disimpan di IndexedDB perangkat, jadi tetap
+terbuka tanpa internet setelah dipasang sebagai PWA.
+
+- `nulis/index.html` — rak, editor, mode baca
+- `nulis/app.js` — IndexedDB, ekspor/impor, tema, penghitung kata
+- `nulis/sw.js` — cache kerangka aplikasi untuk mode offline
+- `nulis/manifest.webmanifest` — metadata pemasangan PWA
+
+Penting: data **tidak** tersimpan di repo maupun server. Bersihkan cache browser
+dan datanya hilang — pakai **Ekspor** untuk cadangan (JSON bisa diimpor kembali).
+
 ## Lingkungan
 
 - OS: Windows 11 (x64)

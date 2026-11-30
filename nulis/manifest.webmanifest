@@ -1,0 +1,16 @@
+{
+  "name": "Nulis — rak novel pribadi",
+  "short_name": "Nulis",
+  "description": "Tulis dan baca novelmu sendiri, tersimpan di perangkat dan jalan tanpa internet.",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0b12",
+  "theme_color": "#0b0b12",
+  "icons": [
+    { "src": "ikon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "ikon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
