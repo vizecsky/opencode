@@ -1,0 +1,3 @@
+# Dependensi khusus untuk pengembangan (bukan untuk pengguna akhir).
+# Dipasang dengan: pip install -r requirements-dev.txt
+pytest
