@@ -1,6 +1,33 @@
 # opencode
 
-Workspace proyek.
+Dua hal ada di repo ini: **situs direktori "Ruang Tautan"** dan proyek latihan Python.
+
+## Situs: Ruang Tautan
+
+Direktori situs berguna, statis, tanpa dependensi.
+
+```
+index.html          # struktur halaman
+assets/styles.css   # tema gelap/terang, tata letak
+assets/app.js       # cari, saring, urut, tandai, tema
+assets/data.js      # daftar situs — sunting di sini
+```
+
+Menjalankan lokal:
+
+```powershell
+python -m http.server 8000
+```
+
+Lalu buka http://localhost:8000
+
+Menambah situs: tambah satu baris di `assets/data.js`:
+
+```js
+{ name: "Nama", url: "https://contoh.com", desc: "Penjelasan singkat.", category: "dev", tags: ["tag"] },
+```
+
+`category` harus salah satu: `dev`, `belajar`, `desain`, `ai`, `produktivitas`, `baca`, `utilitas`.
 
 ## Lingkungan
 
