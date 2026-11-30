@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ruang Tautan — kumpulan situs berguna</title>
+  <meta name="description" content="Direktori situs berguna untuk belajar, berkarya, dan produktivitas. Dikurasi manual." />
+  <meta name="color-scheme" content="dark light" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🔗</text></svg>" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <a class="skip" href="#daftar">Lompat ke daftar</a>
+
+  <header class="topbar">
+    <div class="shell topbar__inner">
+      <a class="brand" href="#atas">
+        <span class="brand__mark" aria-hidden="true">🔗</span>
+        <span class="brand__name">Ruang Tautan</span>
+      </a>
+
+      <nav class="nav" aria-label="Navigasi utama">
+        <a href="#daftar">Jelajah</a>
+        <a href="#kategori">Kategori</a>
+        <a href="#tentang">Tentang</a>
+      </nav>
+
+      <div class="topbar__tools">
+        <label class="search">
+          <span class="sr" for="cari">Cari situs</span>
+          <input id="cari" type="search" placeholder="Cari situs, tag, atau kata kunci…" autocomplete="off" />
+          <kbd aria-hidden="true">/</kbd>
+        </label>
+        <button id="tema" class="icon-btn" type="button" aria-label="Ganti tema" title="Ganti tema">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="atas">
+    <section class="hero">
+      <div class="shell">
+        <p class="hero__eyebrow">Kurasi manual · <span id="total">0</span> situs</p>
+        <h1 class="hero__title">Satu tempat untuk situs yang <em>benar-benar</em> berguna.</h1>
+        <p class="hero__lead">
+          Tanpa iklan, tanpa artikel umpan klik. Cuma tautan ke alat belajar, desain,
+          dan produktivitas yang layak disimpan.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#daftar">Mulai jelajah</a>
+          <a class="btn" href="#tentang">Cara pakai</a>
+        </div>
+      </div>
+      <div class="hero__glow" aria-hidden="true"></div>
+    </section>
+
+    <section id="kategori" class="shell strip" aria-label="Saring kategori">
+      <div class="strip__row" id="chips" role="group" aria-label="Filter kategori"></div>
+      <div class="strip__row strip__row--end">
+        <label class="sort">
+          <span>Urut</span>
+          <select id="urut">
+            <option value="baru">Terbaru ditambah</option>
+            <option value="az">Nama A–Z</option>
+            <option value="za">Nama Z–A</option>
+          </select>
+        </label>
+        <p class="count" id="hitung" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="daftar" class="shell" aria-label="Daftar situs">
+      <div id="kisi" class="grid"></div>
+      <p id="kosong" class="empty" hidden>
+        Tidak ada situs yang cocok. Coba kata kunci lain atau <button type="button" id="reset" class="linkish">bersihkan filter</button>.
+      </p>
+    </section>
+
+    <section id="tentang" class="shell about">
+      <h2>Tentang</h2>
+      <p>
+        Semua entri dikurasi manual. Situs dipilih karena berguna, bukan karena membayar.
+        Klik kartu untuk membuka di tab baru; tombol ★ menyimpannya ke perangkatmu
+        (tanpa akun, tersimpan lokal di browser).
+      </p>
+      <ul>
+        <li><strong>Tekan <kbd>/</kbd></strong> untuk langsung ke kolom pencarian.</li>
+        <li><strong>Tekan <kbd>Esc</kbd></strong> untuk membersihkan pencarian.</li>
+        <li>Filter dan kata kunci tersimpan di URL, jadi bisa dibagikan.</li>
+      </ul>
+      <p class="about__note">
+        Ingin menambah situs? Sunting <code>assets/data.js</code> lalu buka pull request.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer__inner">
+      <p>© <span id="tahun">2026</span> Ruang Tautan · <a href="https://github.com/vizecsky/opencode">sumber</a></p>
+      <p class="footer__meta">Dibuat untuk latihan · <span id="jumlah-tandai">0</span> ditandai</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
