@@ -1,13 +1,14 @@
 /* Service worker: simpan kerangka aplikasi agar bisa dibuka tanpa internet.
    Data novel sendiri ada di IndexedDB, bukan di sini. */
 
-const CACHE = "nulis-v2";
+const CACHE = "nulis-v3";
 const BERKAS = [
   "./",
   "index.html",
   "app.css",
   "app.js",
   "epub.js",
+  "ekspor-epub.js",
   "vendor/jszip.min.js",
   "manifest.webmanifest",
   "ikon.svg",

@@ -2,42 +2,44 @@
 <html lang="id" data-tema="gelap">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Nulis — rak novel pribadi</title>
-  <meta name="description" content="Tulis dan baca novelmu sendiri. Tersimpan di perangkat, jalan tanpa internet." />
+  <meta name="description" content="Tulis, impor, dan baca novelmu sendiri. Tersimpan di perangkat, jalan tanpa internet." />
   <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#0b0b12" />
+  <meta name="theme-color" content="#09090b" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="ikon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="ikon.svg" />
   <link rel="stylesheet" href="app.css" />
 </head>
 <body>
-  <a class="sr" href="#rak" id="lompat">Lompat ke rak</a>
+  <a class="lompat" href="#rak">Lompat ke rak</a>
 
   <header class="bar">
     <div class="bungkus bar__isi">
       <button type="button" class="merek" id="ke-rak">
-        <span aria-hidden="true">📚</span> Nulis
+        <span class="merek__titik" aria-hidden="true"></span>
+        <span class="merek__nama">Nulis</span>
       </button>
 
       <div class="bar__alat">
         <button type="button" class="tombol tombol--kecil" id="btn-impor">Impor</button>
         <button type="button" class="tombol tombol--kecil" id="btn-ekspor">Ekspor</button>
-        <button type="button" class="ikon" id="btn-tema" aria-label="Ganti tema">◐</button>
+        <button type="button" class="ikon" id="btn-tema" aria-label="Ganti tema" title="Ganti tema">◐</button>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- ============ RAK ============ -->
+    <!-- ================================================== RAK -->
     <section id="rak" class="tampilan bungkus" aria-label="Rak novel">
-      <div class="kepala">
+      <div class="rak__kepala">
         <div>
-          <h1>Rak</h1>
-          <p class="redup" id="info-simpanan">Tersimpan di perangkat ini.</p>
+          <p class="eyebrow">Rak pribadi</p>
+          <h1 class="judul-rak">Buku-bukumu</h1>
+          <p class="redup kecil" id="info-simpanan">Tersimpan di perangkat ini.</p>
         </div>
-        <div class="kepala__aksi">
+        <div class="rak__aksi">
           <button type="button" class="tombol" id="btn-epub"
                   title="Ambil teks dari berkas .epub. Gambar di dalam bab tidak diikutkan.">Impor EPUB</button>
           <button type="button" class="tombol tombol--utama" id="btn-baru">+ Novel baru</button>
@@ -49,23 +51,37 @@
         <progress id="kemajuan-bar" max="1" value="0"></progress>
       </div>
 
+      <section class="lanjut" id="lanjut" hidden aria-label="Lanjutkan membaca">
+        <p class="eyebrow">Lanjutkan</p>
+        <button type="button" class="lanjut__isi" id="lanjut-tombol">
+          <img class="lanjut__sampul" alt="" hidden />
+          <span class="lanjut__teks">
+            <strong id="lanjut-judul"></strong>
+            <span class="redup kecil" id="lanjut-bab"></span>
+            <span class="lanjut__bar"><span id="lanjut-isi"></span></span>
+          </span>
+          <span class="lanjut__panah" aria-hidden="true">→</span>
+        </button>
+      </section>
+
       <p class="peringatan" id="peringatan" hidden>
-        Penyimpanan browser bisa hilang bila cache dibersihkan atau mode incognito.
+        Penyimpanan browser bisa hilang bila data situs dibersihkan atau mode incognito.
         <strong>Ekspor</strong> sesekali sebagai cadangan.
       </p>
 
-      <div class="kisi" id="kisi-rak"></div>
+      <div class="rak" id="kisi-rak"></div>
 
       <p class="kosong" id="rak-kosong" hidden>
-        Belum ada novel. Mulai dengan <strong>+ Novel baru</strong>.
+        Rak masih kosong. Mulai dengan <strong>+ Novel baru</strong>, atau bawa buku dari perangkat lewat <strong>Impor EPUB</strong>.
       </p>
     </section>
 
-    <!-- ============ TULIS ============ -->
+    <!-- ================================================== TULIS -->
     <section id="tulis" class="tampilan bungkus" aria-label="Editor" hidden>
-      <div class="kepala">
+      <div class="subbar">
         <button type="button" class="tautan" id="tulis-kembali">← Rak</button>
         <span class="status" id="status-simpan" aria-live="polite"></span>
+        <button type="button" class="tombol tombol--kecil" id="btn-ekspor-epub">Simpan .epub</button>
       </div>
 
       <div class="tulis__tata">
@@ -116,36 +132,86 @@
       </div>
     </section>
 
-    <!-- ============ BACA ============ -->
-    <section id="baca" class="tampilan" aria-label="Mode baca" hidden>
-      <div class="baca__bar">
-        <button type="button" class="tautan" id="baca-kembali">← Kembali</button>
+    <!-- ================================================== BACA -->
+    <section id="baca" class="tampilan tampilan--baca" aria-label="Mode baca" hidden>
+      <div class="baca__progres" aria-hidden="true"><span id="baca-progres"></span></div>
+
+      <header class="baca__bar" id="baca-bar">
+        <button type="button" class="ikon" id="baca-kembali" aria-label="Kembali ke editor">←</button>
+        <button type="button" class="baca__judul" id="baca-buka-daftar" title="Daftar bab">
+          <span class="baca__seri" id="baca-seri"></span>
+          <span class="baca__bab" id="baca-bab-kepala"></span>
+        </button>
         <div class="baca__alat">
-          <button type="button" class="ikon" id="btn-kecil" aria-label="Perkecil huruf">A−</button>
-          <button type="button" class="ikon" id="btn-besar" aria-label="Perbesar huruf">A+</button>
-          <button type="button" class="ikon" id="btn-tema-baca" aria-label="Mode baca">◑</button>
+          <button type="button" class="ikon" id="btn-fokus" aria-label="Mode fokus" title="Sembunyikan bilah">⛶</button>
+          <button type="button" class="ikon" id="btn-setelan" aria-label="Setelan baca" title="Setelan baca">Aa</button>
         </div>
-      </div>
+      </header>
 
       <article class="baca" id="baca-isi">
-        <p class="redup" id="baca-lokasi"></p>
-        <h1 id="baca-judul"></h1>
+        <p class="baca__lokasi" id="baca-lokasi"></p>
+        <h1 class="baca__h1" id="baca-judul"></h1>
         <div class="baca__teks" id="baca-teks"></div>
       </article>
 
       <nav class="baca__navigasi">
         <button type="button" class="tombol" id="bab-sebelum">← Sebelum</button>
-        <button type="button" class="tombol" id="bab-lanjut">Lanjut →</button>
+        <span class="redup kecil" id="baca-posisi"></span>
+        <button type="button" class="tombol tombol--utama" id="bab-lanjut">Lanjut →</button>
       </nav>
+
+      <!-- Panel setelan -->
+      <div class="lembar" id="lembar-setelan" hidden>
+        <div class="lembar__isi" role="dialog" aria-modal="true" aria-label="Setelan baca">
+          <div class="lembar__kepala">
+            <h2>Setelan baca</h2>
+            <button type="button" class="ikon" id="tutup-setelan" aria-label="Tutup">✕</button>
+          </div>
+
+          <p class="setelan__label">Tema</p>
+          <div class="pilihan" role="group" aria-label="Tema baca">
+            <button type="button" class="pilihan__btn" data-tema-baca="gelap">Gelap</button>
+            <button type="button" class="pilihan__btn" data-tema-baca="sepia">Sepia</button>
+            <button type="button" class="pilihan__btn" data-tema-baca="terang">Terang</button>
+          </div>
+
+          <p class="setelan__label">Huruf</p>
+          <div class="pilihan" role="group" aria-label="Jenis huruf">
+            <button type="button" class="pilihan__btn" data-huruf="serif">Serif</button>
+            <button type="button" class="pilihan__btn" data-huruf="sans">Sans</button>
+            <button type="button" class="pilihan__btn" data-huruf="mono">Mono</button>
+          </div>
+
+          <label class="setelan__label" for="atur-ukuran">Ukuran <output id="keluaran-ukuran"></output></label>
+          <input type="range" id="atur-ukuran" min="15" max="27" step="1" />
+
+          <label class="setelan__label" for="atur-baris">Jarak baris <output id="keluaran-baris"></output></label>
+          <input type="range" id="atur-baris" min="15" max="22" step="1" />
+
+          <label class="setelan__label" for="atur-lebar">Lebar kolom <output id="keluaran-lebar"></output></label>
+          <input type="range" id="atur-lebar" min="28" max="46" step="1" />
+
+          <button type="button" class="tombol tombol--kecil" id="atur-ulang">Kembalikan bawaan</button>
+        </div>
+      </div>
+
+      <!-- Panel daftar isi -->
+      <div class="lembar" id="lembar-daftar" hidden>
+        <div class="lembar__isi lembar__isi--daftar" role="dialog" aria-modal="true" aria-label="Daftar isi">
+          <div class="lembar__kepala">
+            <h2>Daftar isi</h2>
+            <button type="button" class="ikon" id="tutup-daftar" aria-label="Tutup">✕</button>
+          </div>
+          <ol class="daftar-isi" id="daftar-isi"></ol>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="kaki">
-    <div class="bungkus">
-      <p class="redup kecil">
-        Data milikmu, di perangkatmu. <a href="../">Ruang Tautan</a> ·
-        <span id="versi-data">0 novel</span>
-      </p>
+    <div class="bungkus kaki__isi">
+      <p class="redup kecil">Data milikmu, di perangkatmu. <a href="../">Ruang Tautan</a></p>
+      <p class="redup kecil" id="versi-data">0 novel</p>
     </div>
   </footer>
 
@@ -155,20 +221,22 @@
 
   <template id="tpl-kartu">
     <article class="kartu">
-      <div class="kartu__atas">
-        <img class="kartu__sampul" alt="" hidden />
-        <span class="kartu__emoji" aria-hidden="true"></span>
-        <div class="kartu__teks">
-          <h2 class="kartu__judul"></h2>
-          <p class="kartu__penulis redup kecil"></p>
-        </div>
+      <button type="button" class="kartu__buka" data-aksi="buka" aria-label="Buka novel">
+        <span class="kartu__sampul">
+          <img alt="" loading="lazy" hidden />
+          <span class="kartu__gradien" aria-hidden="true"></span>
+          <span class="kartu__inisial" aria-hidden="true"></span>
+          <span class="kartu__emoji" aria-hidden="true"></span>
+          <span class="kartu__progres" aria-hidden="true"><span></span></span>
+        </span>
+      </button>
+      <div class="kartu__info">
+        <h2 class="kartu__judul"></h2>
+        <p class="kartu__meta kecil"></p>
       </div>
-      <p class="kartu__sinopsis redup"></p>
-      <p class="kartu__meta kecil"></p>
       <div class="kartu__aksi">
         <button type="button" class="tombol tombol--kecil" data-aksi="tulis">Tulis</button>
-        <button type="button" class="tombol tombol--kecil" data-aksi="baca">Baca</button>
-        <button type="button" class="ikon" data-aksi="hapus" aria-label="Hapus novel">🗑</button>
+        <button type="button" class="ikon ikon--bahaya" data-aksi="hapus" aria-label="Hapus novel">🗑</button>
       </div>
     </article>
   </template>
