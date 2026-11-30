@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Diskusi & tanya jawab
+    url: https://github.com/vizecsky/opencode/discussions
+    about: Untuk pertanyaan umum, gunakan Discussions agar issue tetap fokus.

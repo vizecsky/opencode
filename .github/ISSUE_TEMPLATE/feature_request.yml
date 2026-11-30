@@ -1,0 +1,48 @@
+name: Feature request
+description: Usulkan fitur atau peningkatan
+title: "[feat] "
+labels: ["enhancement", "triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Masalah yang mau diselesaikan
+      description: Jelaskan kebutuhan, bukan langsung solusinya.
+      placeholder: Seringkali saya perlu ..., tapi sekarang harus ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Usulan solusi
+      description: Bagaimana menurutmu fitur ini sebaiknya bekerja?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatif yang dipertimbangkan
+      description: Pendekatan lain atau workaround yang sudah dicoba.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Cakupan
+      options:
+        - Kecil (perbaikan ringan)
+        - Sedang (satu area)
+        - Besar (lintas modul)
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Konfirmasi
+      options:
+        - label: Sudah mencari issue/PR serupa
+          required: true
