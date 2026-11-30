@@ -37,12 +37,18 @@ terbuka tanpa internet setelah dipasang sebagai PWA.
 - `nulis/index.html` — rak, editor, mode baca
 - `nulis/app.js` — IndexedDB, ekspor/impor, tema, penghitung kata
 - `nulis/epub.js` — bongkar berkas EPUB jadi teks per bab
+- `nulis/ekspor-epub.js` — rangkai novel jadi berkas `.epub` (EPUB 3)
 - `nulis/sw.js` — cache kerangka aplikasi untuk mode offline
 - `nulis/manifest.webmanifest` — metadata pemasangan PWA
 
 Impor EPUB mengambil **teksnya saja** (gambar di dalam bab tidak diikutkan,
 maks 40 MB per berkas, EPUB ber-DRM ditolak). Sampul buku dipakai sebagai
 gambar kartu di rak.
+
+Ekspor EPUB menulis ulang novel (judul, penulis, sinopsis, sampul, seluruh bab)
+menjadi `.epub` yang bisa dibuka di Calibre, Apple Books, atau KOReader. Kedua
+arah EPUB dikerjakan di browser dengan JSZip yang dibundel di `nulis/vendor/`,
+tidak ada permintaan ke CDN.
 
 Penting: data **tidak** tersimpan di repo maupun server. Bersihkan cache browser
 dan datanya hilang — pakai **Ekspor** untuk cadangan (JSON bisa diimpor kembali).
