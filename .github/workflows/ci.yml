@@ -1,0 +1,34 @@
+name: CI
+
+# Kapan workflow jalan: setiap push ke main dan setiap pull request.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Izin minimal — CI hanya perlu membaca kode.
+permissions:
+  contents: read
+
+jobs:
+  tes:
+    name: Jalankan tes
+    runs-on: ubuntu-latest
+    steps:
+      # 1. Ambil kode dari repo ke mesin CI.
+      - name: Checkout kode
+        uses: actions/checkout@v4
+
+      # 2. Siapkan Python.
+      - name: Siapkan Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.15"
+
+      # 3. Pasang pytest dari requirements-dev.txt.
+      - name: Pasang dependensi
+        run: pip install -r requirements-dev.txt
+
+      # 4. Jalankan semua tes. -q = ringkas.
+      - name: Jalankan tes
+        run: pytest -q
