@@ -37,7 +37,16 @@
           <h1>Rak</h1>
           <p class="redup" id="info-simpanan">Tersimpan di perangkat ini.</p>
         </div>
-        <button type="button" class="tombol tombol--utama" id="btn-baru">+ Novel baru</button>
+        <div class="kepala__aksi">
+          <button type="button" class="tombol" id="btn-epub"
+                  title="Ambil teks dari berkas .epub. Gambar di dalam bab tidak diikutkan.">Impor EPUB</button>
+          <button type="button" class="tombol tombol--utama" id="btn-baru">+ Novel baru</button>
+        </div>
+      </div>
+
+      <div class="kemajuan" id="kemajuan" hidden>
+        <span class="kecil" id="kemajuan-teks"></span>
+        <progress id="kemajuan-bar" max="1" value="0"></progress>
       </div>
 
       <p class="peringatan" id="peringatan" hidden>
@@ -141,11 +150,13 @@
   </footer>
 
   <input type="file" id="berkas-impor" accept="application/json,.json" hidden />
+  <input type="file" id="berkas-epub" accept="application/epub+zip,.epub" multiple hidden />
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <template id="tpl-kartu">
     <article class="kartu">
       <div class="kartu__atas">
+        <img class="kartu__sampul" alt="" hidden />
         <span class="kartu__emoji" aria-hidden="true"></span>
         <div class="kartu__teks">
           <h2 class="kartu__judul"></h2>
@@ -162,6 +173,7 @@
     </article>
   </template>
 
-  <script src="app.js"></script>
+  <script src="vendor/jszip.min.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
