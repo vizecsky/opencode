@@ -36,8 +36,13 @@ terbuka tanpa internet setelah dipasang sebagai PWA.
 
 - `nulis/index.html` — rak, editor, mode baca
 - `nulis/app.js` — IndexedDB, ekspor/impor, tema, penghitung kata
+- `nulis/epub.js` — bongkar berkas EPUB jadi teks per bab
 - `nulis/sw.js` — cache kerangka aplikasi untuk mode offline
 - `nulis/manifest.webmanifest` — metadata pemasangan PWA
+
+Impor EPUB mengambil **teksnya saja** (gambar di dalam bab tidak diikutkan,
+maks 40 MB per berkas, EPUB ber-DRM ditolak). Sampul buku dipakai sebagai
+gambar kartu di rak.
 
 Penting: data **tidak** tersimpan di repo maupun server. Bersihkan cache browser
 dan datanya hilang — pakai **Ekspor** untuk cadangan (JSON bisa diimpor kembali).

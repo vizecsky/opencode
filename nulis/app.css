@@ -116,6 +116,11 @@ body {
 
 .status { font-size: .82rem; color: var(--muted); }
 
+.kepala__aksi { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+.kemajuan { margin: 0 0 1rem; display: grid; gap: .35rem; color: var(--muted); }
+.kemajuan progress { width: 100%; height: .5rem; accent-color: var(--accent-2); }
+
 /* ---------- Kisi rak ---------- */
 .kisi {
   display: grid; gap: .9rem;
@@ -128,6 +133,10 @@ body {
   border-radius: var(--radius); background: var(--surface);
 }
 .kartu__atas { display: flex; gap: .6rem; align-items: center; }
+.kartu__sampul {
+  flex: 0 0 auto; width: 2.4rem; height: 3.2rem;
+  object-fit: cover; border-radius: 6px; background: var(--surface-2);
+}
 .kartu__emoji {
   display: grid; place-items: center; flex: 0 0 auto;
   width: 2.4rem; height: 2.4rem; border-radius: 9px;

@@ -1,6 +1,8 @@
 /* Aplikasi nulis — penyimpanan lokal (IndexedDB), tanpa jaringan.
    Semua teks milikmu hanya ada di perangkat ini. */
 
+import { bacaEpub } from "./epub.js";
+
 const DB_NAMA = "nulis";
 const DB_VERSI = 1;
 
@@ -104,7 +106,14 @@ async function renderRak() {
     const kata = bab.reduce((j, b) => j + hitungKata(b.isi || ""), 0);
 
     const node = el("tpl-kartu").content.cloneNode(true);
-    node.querySelector(".kartu__emoji").textContent = n.emoji || "📖";
+    const sampul = node.querySelector(".kartu__sampul");
+    if (n.sampul) {
+      sampul.src = n.sampul;
+      sampul.hidden = false;
+      node.querySelector(".kartu__emoji").hidden = true;
+    } else {
+      node.querySelector(".kartu__emoji").textContent = n.emoji || "📖";
+    }
     node.querySelector(".kartu__judul").textContent = n.judul;
     node.querySelector(".kartu__penulis").textContent = n.penulis ? `oleh ${n.penulis}` : "tanpa penulis";
     node.querySelector(".kartu__sinopsis").textContent = n.sinopsis || "Belum ada sinopsis.";
@@ -361,6 +370,73 @@ function pasangHuruf(px) {
   localStorage.setItem("nulis:huruf", String(nilai));
 }
 
+/* ---------------- Impor EPUB ---------------- */
+const BATAS_EPUB = 40 * 1048576;
+
+function setKemajuan(teks, rasio) {
+  const kotak = el("kemajuan");
+  kotak.hidden = !teks;
+  el("kemajuan-teks").textContent = teks || "";
+  el("kemajuan-bar").value = rasio || 0;
+}
+
+async function imporEpub(daftar) {
+  const berkas = [...daftar].filter((f) => /\.epub$/i.test(f.name));
+  if (!berkas.length) return pesan("Tidak ada berkas .epub");
+
+  let berhasil = 0;
+  const gagal = [];
+
+  for (const f of berkas) {
+    if (f.size > BATAS_EPUB) {
+      gagal.push(`${f.name}: lebih dari 40 MB`);
+      continue;
+    }
+
+    try {
+      setKemajuan(`Membongkar ${f.name}…`, 0);
+      const buku = await bacaEpub(f, (p) => setKemajuan(`Membaca ${f.name} — ${Math.round(p * 100)}%`, p));
+
+      const novel = {
+        id: idBaru(),
+        judul: buku.judul || f.name.replace(/\.epub$/i, ""),
+        penulis: buku.penulis || "",
+        sinopsis: `Diimpor dari ${f.name}.`,
+        emoji: "📗",
+        sampul: buku.sampul || "",
+        dibuat: sekarang(),
+        diperbarui: sekarang(),
+      };
+      await simpan("novel", novel);
+
+      let urutan = 0;
+      for (const b of buku.bab) {
+        await simpan("bab", {
+          id: idBaru(),
+          novelId: novel.id,
+          judul: (b.judul || `Bab ${urutan + 1}`).slice(0, 120),
+          isi: b.isi,
+          urutan: urutan++,
+          diperbarui: sekarang(),
+        });
+      }
+
+      berhasil++;
+    } catch (e) {
+      gagal.push(`${f.name}: ${e.message || "gagal dibaca"}`);
+    }
+  }
+
+  setKemajuan("");
+  await renderRak();
+  await perbaruiInfoSimpanan();
+
+  if (berhasil) pesan(`${berhasil} buku diimpor`);
+  if (gagal.length) {
+    alert(`Sebagian gagal diimpor:\n\n${gagal.join("\n")}`);
+  }
+}
+
 /* ---------------- Ekspor / Impor ---------------- */
 async function ekspor() {
   const data = {
@@ -406,6 +482,7 @@ async function impor(berkas) {
       penulis: String(n.penulis || "").slice(0, 60),
       sinopsis: String(n.sinopsis || "").slice(0, 600),
       emoji: String(n.emoji || "📖").slice(0, 4),
+      sampul: typeof n.sampul === "string" ? n.sampul : "",
       dibuat: Number(n.dibuat) || sekarang(),
       diperbarui: sekarang(),
     });
@@ -448,6 +525,12 @@ function ikat() {
   el("btn-impor").addEventListener("click", () => el("berkas-impor").click());
   el("berkas-impor").addEventListener("change", (e) => {
     if (e.target.files[0]) impor(e.target.files[0]);
+    e.target.value = "";
+  });
+
+  el("btn-epub").addEventListener("click", () => el("berkas-epub").click());
+  el("berkas-epub").addEventListener("change", (e) => {
+    imporEpub(e.target.files);
     e.target.value = "";
   });
 
